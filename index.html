@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agustín Cuéllar — Ingeniería Electrónica &amp; Desarrollo Web</title>
+<meta name="description" content="Portafolio de Agustín Cuéllar: estudiante de Ingeniería Electrónica, especialista en diagnóstico y reparación de hardware, y desarrollador web full-stack ligero." />
+
+<!-- Favicon (inline SVG, sin dependencias externas) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0e14'/%3E%3Ctext x='50' y='66' font-size='52' font-family='monospace' font-weight='700' text-anchor='middle' fill='%234fd8e8'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <nav class="nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark">AC</span>
+      <span>Agustín Cuéllar <span class="logo-sub">/ portafolio</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <a href="#contacto" class="nav-cta">Contactar →</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap">
+    <span class="hero-kicker"><span class="dot"></span> Disponible para proyectos y colaboraciones</span>
+
+    <h1>Ingeniería electrónica y desarrollo de software, <span class="accent">en la misma persona.</span></h1>
+
+    <p class="lead">
+      Estudiante avanzado de Ingeniería Electrónica y técnico en diagnóstico y reparación de hardware
+      (equipos de audio, electrodomésticos, netbooks y sistemas embebidos), con la misma lógica de
+      diagnóstico aplicada al desarrollo web: sitios estáticos rápidos, e-commerce livianos y
+      automatización, sin frameworks pesados de por medio.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+      <a href="#contacto" class="btn btn-ghost">Hablemos de tu proyecto</a>
+    </div>
+
+    <div class="hero-stats reveal">
+      <div class="stat"><span class="num">6+</span><span class="label">proyectos documentados</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">áreas: web · reparación · sistemas</span></div>
+      <div class="stat"><span class="num">100%</span><span class="label">informes técnicos propios</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">frameworks pesados en el front</span></div>
+    </div>
+
+    <div class="skills-row reveal">
+      <span class="pill">Electrónica aplicada</span>
+      <span class="pill">Diagnóstico de hardware</span>
+      <span class="pill">HTML5 / CSS3 / JS vanilla</span>
+      <span class="pill">Automatización</span>
+      <span class="pill">Sistemas embebidos</span>
+      <span class="pill">E-commerce local</span>
+    </div>
+  </section>
+
+  <!-- ============ PROYECTOS ============ -->
+  <section class="section wrap" id="proyectos">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Trabajo realizado</span>
+        <h2>Proyectos por categoría</h2>
+        <p>Cada tarjeta resume el síntoma, el diagnóstico técnico y la solución aplicada, con evidencia fotográfica real del proceso.</p>
+      </div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="todos">Todos <span class="count" data-count-for="todos">0</span></button>
+      <button class="filter-btn" data-filter="web">Web &amp; Software <span class="count" data-count-for="web">0</span></button>
+      <button class="filter-btn" data-filter="electronica">Electrónica &amp; Reparación <span class="count" data-count-for="electronica">0</span></button>
+      <button class="filter-btn" data-filter="ingenieria">Ingeniería &amp; Sistemas <span class="count" data-count-for="ingenieria">0</span></button>
+    </div>
+
+    <div class="bento" id="bentoGrid"><!-- generado por js/main.js --></div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section class="section wrap" id="sobre-mi">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Perfil</span>
+        <h2>Sobre mí</h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <p>
+          Combino dos caminos que suelen ir separados: la <strong>ingeniería electrónica</strong>, que
+          me da la base para entender un circuito, medir con multímetro y razonar una falla por
+          descarte de causas; y el <strong>desarrollo de software</strong>, que uso para construir
+          las herramientas alrededor de ese trabajo — desde la documentación técnica de cada
+          reparación hasta tiendas online y páginas a medida para pequeños emprendimientos.
+        </p>
+        <p>
+          Trabajo de forma metódica: cada intervención de hardware que hago queda registrada en un
+          informe técnico propio (síntoma, evidencia, diagnóstico, solución y verificación), la
+          misma disciplina que después aplico documentando y estructurando el código de un proyecto
+          web. Esta misma página está construida con esa lógica: HTML, CSS y JavaScript vanilla,
+          sin dependencias pesadas, pensada para cargar rápido en cualquier lugar.
+        </p>
+      </div>
+
+      <div class="diagram-box reveal">
+        <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama: intersección entre electrónica y desarrollo de software">
+          <defs>
+            <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4fd8e8" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#4fd8e8" stop-opacity="0.08"/>
+            </linearGradient>
+            <linearGradient id="gradB" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6ee7a0" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#6ee7a0" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <circle cx="165" cy="150" r="110" fill="url(#gradA)" stroke="#4fd8e8" stroke-opacity="0.5"/>
+          <circle cx="265" cy="150" r="110" fill="url(#gradB)" stroke="#6ee7a0" stroke-opacity="0.5"/>
+          <text x="95" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#9aa7ba">Electrónica</text>
+          <text x="60" y="110" font-family="Inter, sans-serif" font-size="10.5" fill="#647087">Diagnóstico</text>
+          <text x="60" y="128" font-family="Inter, sans-serif" font-size="10.5" fill="#647087">Reparación HW</text>
+          <text x="60" y="146" font-family="Inter, sans-serif" font-size="10.5" fill="#647087">Multímetro</text>
+          <text x="60" y="164" font-family="Inter, sans-serif" font-size="10.5" fill="#647087">Sistemas embebidos</text>
+
+          <text x="300" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#9aa7ba" text-anchor="end">Software</text>
+          <text x="360" y="110" font-family="Inter, sans-serif" font-size="10.5" fill="#647087" text-anchor="end">HTML / CSS / JS</text>
+          <text x="360" y="128" font-family="Inter, sans-serif" font-size="10.5" fill="#647087" text-anchor="end">E-commerce</text>
+          <text x="360" y="146" font-family="Inter, sans-serif" font-size="10.5" fill="#647087" text-anchor="end">Automatización</text>
+          <text x="360" y="164" font-family="Inter, sans-serif" font-size="10.5" fill="#647087" text-anchor="end">Documentación</text>
+
+          <text x="215" y="196" font-family="Space Grotesk, sans-serif" font-size="13" fill="#e8edf4" text-anchor="middle" font-weight="600">Ingeniería</text>
+          <text x="215" y="212" font-family="Space Grotesk, sans-serif" font-size="13" fill="#e8edf4" text-anchor="middle" font-weight="600">de sistemas</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="section wrap" id="stack">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Herramientas</span>
+        <h2>Stack &amp; áreas de trabajo</h2>
+      </div>
+    </div>
+
+    <div class="stack-cols bento">
+      <div class="card span-3 reveal">
+        <div class="stack-col">
+          <h4>Desarrollo web</h4>
+          <ul>
+            <li>HTML5 semántico &amp; CSS3 (Grid / Flexbox)</li>
+            <li>JavaScript vanilla (sin frameworks pesados)</li>
+            <li>Estructuras de datos JSON / consumo de APIs</li>
+            <li>E-commerce local con checkout por WhatsApp</li>
+            <li>Despliegue en GitHub Pages</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card span-3 reveal">
+        <div class="stack-col">
+          <h4>Electrónica &amp; sistemas</h4>
+          <ul>
+            <li>Diagnóstico de hardware por descarte metódico</li>
+            <li>Instalaciones eléctricas domiciliarias (IP65, diferenciales)</li>
+            <li>Reparación de netbooks, audio y electrodomésticos</li>
+            <li>Automatización y control (sensores, actuadores)</li>
+            <li>Sistemas operativos livianos &amp; configuración de BIOS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="section wrap" id="contacto">
+    <div class="contact-card reveal">
+      <h2>¿Tenés un equipo roto o un proyecto web en mente?</h2>
+      <p>Documento cada trabajo con el mismo estándar que ves en este portafolio: diagnóstico claro, evidencia real y una solución explicada paso a paso.</p>
+      <div class="contact-links">
+        <a href="mailto:agustinn.cuellarr@gmail.com" class="btn btn-primary">✉️ Escribime</a>
+        <a href="https://github.com/codecuellar" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> Agustín Cuéllar. Construido con HTML, CSS y JS vanilla.</span>
+    <span><a href="https://github.com/codecuellar/engineering-portfolio-ac" target="_blank" rel="noopener">Código fuente en GitHub ↗</a></span>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lightbox-nav prev" id="lbPrev" aria-label="Imagen anterior">‹</button>
+  <div class="lightbox-inner">
+    <img id="lbImage" src="" alt="" />
+    <p class="lightbox-cap" id="lbCaption"></p>
+  </div>
+  <button class="lightbox-nav next" id="lbNext" aria-label="Imagen siguiente">›</button>
+  <button class="lightbox-close" id="lbClose" aria-label="Cerrar">✕</button>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
