@@ -1,10 +1,15 @@
 /* ==========================================================================
    Portfolio — Agustín Cuéllar
-   JS vanilla: render de proyectos, filtros, lightbox, nav móvil, reveal.
+   JS vanilla: render de proyectos, filtros, lightbox, y microinteracciones
+   (nav con scroll-spy, cursor glow, tilt de tarjetas, botones magnéticos,
+   contadores animados, marquee infinito, reveal on scroll).
    ========================================================================== */
 
 (function () {
   "use strict";
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouch = window.matchMedia("(hover: none)").matches;
 
   /* ------------------------------------------------------------------
    * 1. DATA — proyectos
@@ -161,41 +166,32 @@
     },
   ];
 
-  /* ------------------------------------------------------------------
-   * 2. Visuales especiales (diagrama, mockup, code) por id
-   * ------------------------------------------------------------------ */
   const SPECIAL_VISUALS = {
     "diagram-tanque": `
       <div class="diagram-box">
         <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema del corte automático de la bomba por flotante eléctrico">
-          <!-- Tanque -->
           <rect x="30" y="20" width="120" height="150" rx="8" fill="none" stroke="#6ee7a0" stroke-width="2"/>
           <rect x="34" y="70" width="112" height="96" fill="#6ee7a0" fill-opacity="0.12"/>
           <text x="90" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#9aa7ba">Tanque 500L</text>
           <text x="90" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#647087">altura real: 70cm</text>
 
-          <!-- Flotante -->
           <circle cx="90" cy="95" r="9" fill="#ffb454"/>
           <line x1="90" y1="86" x2="90" y2="40" stroke="#ffb454" stroke-width="2" stroke-dasharray="3 3"/>
           <rect x="78" y="26" width="24" height="14" rx="3" fill="#ffb454" fill-opacity="0.25" stroke="#ffb454"/>
           <text x="110" y="36" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ffb454">contrapeso</text>
           <text x="104" y="99" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ffb454">flotante</text>
 
-          <!-- Cable subiendo -->
           <path d="M150 30 H 230" stroke="#4fd8e8" stroke-width="2" fill="none"/>
           <text x="190" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#4fd8e8">corte en serie (fase)</text>
 
-          <!-- Bomba -->
           <circle cx="270" cy="30" r="20" fill="none" stroke="#4fd8e8" stroke-width="2"/>
           <text x="270" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#4fd8e8">M</text>
           <text x="270" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9aa7ba">bomba 500W</text>
 
-          <!-- Linea a tomacorriente -->
           <path d="M290 30 H 340" stroke="#647087" stroke-width="2" fill="none"/>
           <rect x="340" y="16" width="34" height="28" rx="4" fill="none" stroke="#647087" stroke-width="1.5"/>
           <text x="357" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#647087">220V</text>
 
-          <!-- Bitacora hitos -->
           <g font-family="Inter, sans-serif" font-size="10.5" fill="#9aa7ba">
             <text x="30" y="220">① Selección técnica del flotante (IP68, corte por inclinación)</text>
             <text x="30" y="238">② Conexión en serie sobre la fase — neutro intacto</text>
@@ -226,7 +222,7 @@
   };
 
   /* ------------------------------------------------------------------
-   * 3. Render de tarjetas
+   * 2. Render de tarjetas
    * ------------------------------------------------------------------ */
   const grid = document.getElementById("bentoGrid");
   const catLabels = { web: "Web & Software", electronica: "Electrónica & Reparación", ingenieria: "Ingeniería & Sistemas" };
@@ -293,7 +289,7 @@
   updateCounts();
 
   /* ------------------------------------------------------------------
-   * 4. Filtros
+   * 3. Filtros
    * ------------------------------------------------------------------ */
   const filterBtns = document.querySelectorAll(".filter-btn");
   filterBtns.forEach((btn) => {
@@ -309,7 +305,7 @@
   });
 
   /* ------------------------------------------------------------------
-   * 5. Lightbox
+   * 4. Lightbox
    * ------------------------------------------------------------------ */
   const lightbox = document.getElementById("lightbox");
   const lbImage = document.getElementById("lbImage");
@@ -371,25 +367,227 @@
   });
 
   /* ------------------------------------------------------------------
+   * 5. Header: shrink on scroll + nav pill scroll-spy con indicador
+   * ------------------------------------------------------------------ */
+  const header = document.getElementById("siteHeader");
+  const navPill = document.getElementById("navPill");
+  const navIndicator = document.getElementById("navIndicator");
+  const navLinks = navPill ? Array.from(navPill.querySelectorAll("a[data-section]")) : [];
+  const sections = navLinks
+    .map((a) => document.getElementById(a.getAttribute("data-section")))
+    .filter(Boolean);
+
+  function onScrollHeader() {
+    header.classList.toggle("scrolled", window.scrollY > 40);
+  }
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
+  onScrollHeader();
+
+  function moveIndicatorTo(link) {
+    if (!link || !navIndicator) return;
+    navIndicator.style.width = link.offsetWidth + "px";
+    navIndicator.style.transform = `translateX(${link.offsetLeft - 4}px)`;
+  }
+
+  function setActiveLink(id) {
+    let target = navLinks.find((a) => a.getAttribute("data-section") === id);
+    if (!target) return;
+    navLinks.forEach((a) => a.classList.remove("active"));
+    target.classList.add("active");
+    moveIndicatorTo(target);
+  }
+
+  if (navLinks.length) {
+    // posición inicial (sincrónica: el nav ya está en el DOM al correr este script).
+    moveIndicatorTo(navLinks[0]);
+    // Reintentos por si las fuentes web todavía no cargaron y corren el ancho real.
+    window.requestAnimationFrame(() => moveIndicatorTo(navPill.querySelector("a.active") || navLinks[0]));
+    window.addEventListener("load", () => moveIndicatorTo(navPill.querySelector("a.active") || navLinks[0]));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => moveIndicatorTo(navPill.querySelector("a.active") || navLinks[0]));
+    }
+
+    if ("IntersectionObserver" in window && sections.length) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActiveLink(entry.target.id);
+          });
+        },
+        { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+      );
+      sections.forEach((s) => spy.observe(s));
+    }
+
+    window.addEventListener("resize", () => {
+      const active = navPill.querySelector("a.active");
+      moveIndicatorTo(active);
+    });
+  }
+
+  /* ------------------------------------------------------------------
    * 6. Nav móvil
    * ------------------------------------------------------------------ */
   const navToggle = document.getElementById("navToggle");
-  const navLinks = document.getElementById("navLinks");
-  navToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-  navLinks.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    })
-  );
+  const navMenuPanel = document.getElementById("navMenuPanel");
+  if (navToggle && navMenuPanel) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = navMenuPanel.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.textContent = isOpen ? "✕" : "☰";
+    });
+    navMenuPanel.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => {
+        navMenuPanel.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "☰";
+      })
+    );
+  }
 
   /* ------------------------------------------------------------------
-   * 7. Reveal on scroll
+   * 7. Cursor glow (solo desktop)
    * ------------------------------------------------------------------ */
-  const revealEls = document.querySelectorAll(".reveal, .card");
+  const cursorGlow = document.getElementById("cursorGlow");
+  if (cursorGlow && !isTouch && !prefersReducedMotion) {
+    let gx = window.innerWidth / 2;
+    let gy = window.innerHeight / 2;
+    let cx = gx;
+    let cy = gy;
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        gx = e.clientX;
+        gy = e.clientY;
+        cursorGlow.classList.add("active");
+      },
+      { passive: true }
+    );
+    document.addEventListener("mouseleave", () => cursorGlow.classList.remove("active"));
+
+    function raf() {
+      cx += (gx - cx) * 0.14;
+      cy += (gy - cy) * 0.14;
+      cursorGlow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  /* ------------------------------------------------------------------
+   * 8. Botones magnéticos
+   * ------------------------------------------------------------------ */
+  if (!isTouch && !prefersReducedMotion) {
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const relX = e.clientX - r.left - r.width / 2;
+        const relY = e.clientY - r.top - r.height / 2;
+        btn.style.transform = `translate(${relX * 0.18}px, ${relY * 0.32}px)`;
+        const txt = btn.querySelector(".btn-txt, .btn-ico");
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * 9. Tilt 3D + glow-follow en tarjetas (.card, .glass-card)
+   * ------------------------------------------------------------------ */
+  if (!isTouch && !prefersReducedMotion) {
+    document.addEventListener("mousemove", (e) => {
+      const el = e.target.closest(".card");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * 100;
+      const py = ((e.clientY - r.top) / r.height) * 100;
+      el.style.setProperty("--mx", px + "%");
+      el.style.setProperty("--my", py + "%");
+      const rotX = ((py - 50) / 50) * -3.5;
+      const rotY = ((px - 50) / 50) * 3.5;
+      el.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+    }, { passive: true });
+
+    document.addEventListener("mouseover", (e) => {
+      const el = e.target.closest(".card");
+      if (el) el.style.transition = "none";
+    });
+
+    grid.addEventListener("mouseleave", resetTilt, true);
+    document.addEventListener(
+      "mouseout",
+      (e) => {
+        const el = e.target.closest(".card");
+        if (el && !el.contains(e.relatedTarget)) {
+          el.style.transition = "transform 0.5s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease";
+          el.style.transform = "";
+        }
+      },
+      true
+    );
+    function resetTilt(e) {
+      const el = e.target.closest && e.target.closest(".card");
+      if (el) el.style.transform = "";
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * 10. Contadores animados (data-count)
+   * ------------------------------------------------------------------ */
+  function animateCount(el) {
+    const target = parseFloat(el.getAttribute("data-count"));
+    const suffix = el.getAttribute("data-suffix") || "";
+    if (isNaN(target)) return;
+    if (prefersReducedMotion) {
+      el.textContent = target + suffix;
+      return;
+    }
+    // Fallback inmediato: si requestAnimationFrame no llega a correr (pestaña
+    // en segundo plano, sin foco, etc.) el número igual queda correcto.
+    el.textContent = target + suffix;
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const countEls = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window) {
+    const countIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            countIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    countEls.forEach((el) => countIO.observe(el));
+  } else {
+    countEls.forEach(animateCount);
+  }
+
+  /* ------------------------------------------------------------------
+   * 11. Marquee infinito (duplica el contenido para el loop)
+   * ------------------------------------------------------------------ */
+  const marqueeTrack = document.getElementById("marqueeTrack");
+  if (marqueeTrack) {
+    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+  }
+
+  /* ------------------------------------------------------------------
+   * 12. Reveal on scroll (incluye stagger)
+   * ------------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll(".reveal, .reveal-stagger, .card");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -400,7 +598,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => {
       el.classList.add("reveal");
@@ -411,7 +609,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * 8. Año en footer
+   * 13. Año en footer
    * ------------------------------------------------------------------ */
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

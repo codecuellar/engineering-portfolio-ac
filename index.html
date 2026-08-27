@@ -6,8 +6,7 @@
 <title>Agustín Cuéllar — Ingeniería Electrónica &amp; Desarrollo Web</title>
 <meta name="description" content="Portafolio de Agustín Cuéllar: estudiante de Ingeniería Electrónica, especialista en diagnóstico y reparación de hardware, y desarrollador web full-stack ligero." />
 
-<!-- Favicon (inline SVG, sin dependencias externas) -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0e14'/%3E%3Ctext x='50' y='66' font-size='52' font-family='monospace' font-weight='700' text-anchor='middle' fill='%234fd8e8'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305070a'/%3E%3Ctext x='50' y='66' font-size='52' font-family='monospace' font-weight='700' text-anchor='middle' fill='%234fd8e8'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,64 +16,188 @@
 </head>
 <body>
 
+<a href="#top" class="skip-link">Saltar al contenido</a>
+
 <div class="grid-bg" aria-hidden="true"></div>
+<div class="noise-bg" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
 <!-- ============ HEADER ============ -->
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <nav class="nav">
     <a href="#top" class="logo">
       <span class="logo-mark">AC</span>
       <span>Agustín Cuéllar <span class="logo-sub">/ portafolio</span></span>
     </a>
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+    <ul class="nav-pill" id="navPill">
+      <span class="nav-pill-indicator" id="navIndicator" aria-hidden="true"></span>
+      <li><a href="#top" data-section="top" class="active">Inicio</a></li>
+      <li><a href="#proyectos" data-section="proyectos">Proyectos</a></li>
+      <li><a href="#servicios" data-section="servicios">Servicios</a></li>
+      <li><a href="#sobre-mi" data-section="sobre-mi">Sobre mí</a></li>
+      <li><a href="#contacto" data-section="contacto">Contacto</a></li>
     </ul>
 
     <a href="#contacto" class="nav-cta">Contactar →</a>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
   </nav>
+
+  <ul class="nav-menu-panel" id="navMenuPanel">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </ul>
 </header>
 
 <main id="top">
 
   <!-- ============ HERO ============ -->
   <section class="hero wrap">
-    <span class="hero-kicker"><span class="dot"></span> Disponible para proyectos y colaboraciones</span>
-
-    <h1>Ingeniería electrónica y desarrollo de software, <span class="accent">en la misma persona.</span></h1>
-
-    <p class="lead">
-      Estudiante avanzado de Ingeniería Electrónica y técnico en diagnóstico y reparación de hardware
-      (equipos de audio, electrodomésticos, netbooks y sistemas embebidos), con la misma lógica de
-      diagnóstico aplicada al desarrollo web: sitios estáticos rápidos, e-commerce livianos y
-      automatización, sin frameworks pesados de por medio.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-      <a href="#contacto" class="btn btn-ghost">Hablemos de tu proyecto</a>
+    <div class="hero-topline">
+      <span class="badge"><span class="dot"></span> Disponible para proyectos remotos</span>
+      <div class="hero-edge-label" aria-hidden="true">
+        <span class="on">ELECTRÓNICA</span>
+        <span>SOFTWARE</span>
+        <span>SISTEMAS</span>
+      </div>
     </div>
 
-    <div class="hero-stats reveal">
-      <div class="stat"><span class="num">6+</span><span class="label">proyectos documentados</span></div>
-      <div class="stat"><span class="num">3</span><span class="label">áreas: web · reparación · sistemas</span></div>
-      <div class="stat"><span class="num">100%</span><span class="label">informes técnicos propios</span></div>
-      <div class="stat"><span class="num">0</span><span class="label">frameworks pesados en el front</span></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Tu ingeniero <span class="grad">full-stack</span> de hardware y software.</h1>
+        <p class="lead">
+          Diagnóstico y reparación de hardware con la misma disciplina que aplico al código:
+          síntoma, causa raíz, solución verificada. Sitios estáticos rápidos, automatización
+          y sistemas embebidos, sin frameworks pesados de por medio.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary magnetic"><span class="btn-txt">Ver proyectos</span><span class="btn-ico">→</span></a>
+          <a href="#contacto" class="btn btn-ghost magnetic"><span class="btn-txt">Hablemos de tu proyecto</span></a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="mini-stat reveal">
+            <span class="num" data-count="7">0</span>
+            <span class="label">proyectos documentados</span>
+          </div>
+          <div class="mini-stat reveal">
+            <span class="num" data-count="3">0</span>
+            <span class="label">áreas: web · reparación · sistemas</span>
+          </div>
+          <div class="mini-stat reveal">
+            <span class="num" data-count="100" data-suffix="%">0%</span>
+            <span class="label">informes técnicos propios</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="glow-core" aria-hidden="true"></div>
+
+        <svg viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama animado de un circuito representando electrónica y software">
+          <defs>
+            <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4fd8e8"/>
+              <stop offset="100%" stop-color="#6ee7a0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="210" cy="150" r="46" fill="none" stroke="url(#lineGrad)" stroke-width="1.6" opacity="0.85"/>
+          <circle cx="210" cy="150" r="66" fill="none" stroke="#4fd8e8" stroke-width="1" opacity="0.25"/>
+          <circle cx="210" cy="150" r="14" fill="#4fd8e8" opacity="0.85" filter="drop-shadow(0 0 12px #4fd8e8)"/>
+
+          <path class="circuit-line" id="pathA" d="M210 196 C 170 250, 150 300, 160 360 C 168 410, 130 440, 90 460" stroke="url(#lineGrad)" stroke-dasharray="4 7"/>
+          <path class="circuit-line" id="pathB" d="M210 196 C 230 260, 260 300, 250 360 C 244 410, 280 440, 320 465" stroke="url(#lineGrad)" stroke-dasharray="4 7"/>
+          <path class="circuit-line" id="pathC" d="M210 196 C 205 270, 210 330, 210 400 C 210 430, 210 450, 210 490" stroke="url(#lineGrad)" stroke-dasharray="4 7"/>
+          <path class="circuit-line" id="pathD" d="M164 116 C 120 100, 80 110, 60 90" stroke="#ffb454" stroke-dasharray="3 6" opacity="0.55"/>
+          <path class="circuit-line" id="pathE" d="M256 116 C 300 100, 340 110, 360 90" stroke="#ffb454" stroke-dasharray="3 6" opacity="0.55"/>
+
+          <circle class="circuit-pulse" r="3.2"><animateMotion dur="3.4s" repeatCount="indefinite" path="M210 196 C 170 250, 150 300, 160 360 C 168 410, 130 440, 90 460"/></circle>
+          <circle class="circuit-pulse" r="3.2"><animateMotion dur="4.1s" repeatCount="indefinite" path="M210 196 C 230 260, 260 300, 250 360 C 244 410, 280 440, 320 465"/></circle>
+          <circle class="circuit-pulse" r="2.6"><animateMotion dur="2.8s" repeatCount="indefinite" path="M210 196 C 205 270, 210 330, 210 400 C 210 430, 210 450, 210 490"/></circle>
+
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#5e6b80">
+            <text x="90" y="478">reparación</text>
+            <text x="278" y="483">automatización</text>
+            <text x="196" y="508">código</text>
+          </g>
+        </svg>
+
+        <div class="hero-visual-float float-top reveal">
+          <div class="f-eyebrow"><span>AC · Portafolio</span><span>01/03</span></div>
+          <span class="f-num" data-count="7">0</span>
+          <div class="f-label">Proyectos con informe técnico completo</div>
+        </div>
+
+        <div class="hero-visual-float float-mid reveal">
+          <div class="f-num" data-count="3">0</div>
+          <div class="f-label">Áreas de trabajo activas</div>
+          <div class="f-chip-row">
+            <span class="f-chip">HW</span>
+            <span class="f-chip">Web</span>
+            <span class="f-chip">Sistemas</span>
+          </div>
+        </div>
+
+        <div class="hero-social-rail">
+          <a href="https://github.com/codecuellar" target="_blank" rel="noopener" aria-label="GitHub">⌥</a>
+          <a href="mailto:agustinn.cuellarr@gmail.com" aria-label="Email">✉</a>
+        </div>
+      </div>
     </div>
 
-    <div class="skills-row reveal">
-      <span class="pill">Electrónica aplicada</span>
-      <span class="pill">Diagnóstico de hardware</span>
-      <span class="pill">HTML5 / CSS3 / JS vanilla</span>
-      <span class="pill">Automatización</span>
-      <span class="pill">Sistemas embebidos</span>
-      <span class="pill">E-commerce local</span>
+    <div class="scroll-cue"><span class="line"></span>Scroll</div>
+  </section>
+
+  <!-- ============ PROOF STRIP ============ -->
+  <section class="section wrap">
+    <div class="proof-grid">
+      <div class="glass-card proof-left reveal">
+        <span class="badge">Disponible para proyecto</span>
+        <h3>Basado en <span class="accent-cyan">Argentina</span>, trabajo remoto y a domicilio.</h3>
+        <a href="#contacto" class="btn btn-primary magnetic" style="margin-bottom:1.2rem;"><span class="btn-txt">Iniciar un proyecto</span></a>
+        <div class="proof-photo">
+          <img src="assets/img/netbook/menu-grub.jpg" alt="Pantalla de diagnóstico durante una reparación real" loading="lazy" />
+          <span class="proof-tag">Trabajo real, sin stock photos</span>
+        </div>
+      </div>
+
+      <div class="proof-right">
+        <div class="glass-card reveal">
+          <p class="top-line">Cada intervención documentada de punta a punta: síntoma, evidencia, diagnóstico y solución verificada — de idea a entrega en días, no meses.</p>
+          <div class="proof-number">
+            <span class="big" data-count="7">0</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+
+        <div class="glass-card quote-card reveal">
+          <div class="quote-avatar">AC</div>
+          <div>
+            <blockquote>"Una buena reparación —o un buen sistema— se nota porque el usuario nunca se entera de que hubo un problema."</blockquote>
+            <cite>Agustín Cuéllar — filosofía de trabajo</cite>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee-wrap">
+    <p class="marquee-label">Construido y reparado con</p>
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">HTML5<span class="m-dot"></span></span>
+      <span class="marquee-item">CSS3<span class="m-dot"></span></span>
+      <span class="marquee-item">JavaScript<span class="m-dot"></span></span>
+      <span class="marquee-item">Multímetro<span class="m-dot"></span></span>
+      <span class="marquee-item">Git &amp; GitHub<span class="m-dot"></span></span>
+      <span class="marquee-item">Soldadura<span class="m-dot"></span></span>
+      <span class="marquee-item">JSON<span class="m-dot"></span></span>
+      <span class="marquee-item">GitHub Pages<span class="m-dot"></span></span>
+    </div>
+  </div>
 
   <!-- ============ PROYECTOS ============ -->
   <section class="section wrap" id="proyectos">
@@ -93,7 +216,38 @@
       <button class="filter-btn" data-filter="ingenieria">Ingeniería &amp; Sistemas <span class="count" data-count-for="ingenieria">0</span></button>
     </div>
 
-    <div class="bento" id="bentoGrid"><!-- generado por js/main.js --></div>
+    <div class="bento reveal-stagger" id="bentoGrid"><!-- generado por js/main.js --></div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section class="section wrap" id="servicios">
+    <div class="services-layout">
+      <div class="services-intro reveal">
+        <span class="eyebrow">Cómo trabajo</span>
+        <h2>Servicios end-to-end, de la falla al deploy.</h2>
+        <p>No entrego un diagnóstico suelto ni un sitio a medio terminar: cada trabajo cierra con verificación real y, cuando aplica, documentación técnica propia.</p>
+      </div>
+
+      <div class="service-list reveal-stagger">
+        <div class="service-card reveal">
+          <div class="service-top"><h4>Diagnóstico &amp; Reparación de Hardware</h4><span class="service-idx">(01)</span></div>
+          <p>Notebooks, audio, electrodomésticos y sistemas embebidos — diagnóstico metódico por descarte antes de tocar un solo componente.</p>
+          <div class="service-tags"><span>Multímetro</span><span>Diagnóstico remoto</span><span>Documentación técnica</span></div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-top"><h4>Desarrollo Web</h4><span class="service-idx">(02)</span></div>
+          <p>Sitios y e-commerce livianos en HTML/CSS/JS vanilla, sin build step, listos para GitHub Pages o cualquier hosting estático.</p>
+          <div class="service-tags"><span>JS vanilla</span><span>E-commerce local</span><span>GitHub Pages</span></div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-top"><h4>Automatización &amp; Sistemas</h4><span class="service-idx">(03)</span></div>
+          <p>Control eléctrico, instrumentación y automatización doméstica — de la instalación domiciliaria al sistema de control diseñado a medida.</p>
+          <div class="service-tags"><span>220V</span><span>Sensores/actuadores</span><span>Instrumentación</span></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ SOBRE MÍ ============ -->
@@ -106,7 +260,7 @@
     </div>
 
     <div class="about-grid">
-      <div>
+      <div class="reveal">
         <p>
           Combino dos caminos que suelen ir separados: la <strong>ingeniería electrónica</strong>, que
           me da la base para entender un circuito, medir con multímetro y razonar una falla por
@@ -156,51 +310,14 @@
     </div>
   </section>
 
-  <!-- ============ STACK ============ -->
-  <section class="section wrap" id="stack">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Herramientas</span>
-        <h2>Stack &amp; áreas de trabajo</h2>
-      </div>
-    </div>
-
-    <div class="stack-cols bento">
-      <div class="card span-3 reveal">
-        <div class="stack-col">
-          <h4>Desarrollo web</h4>
-          <ul>
-            <li>HTML5 semántico &amp; CSS3 (Grid / Flexbox)</li>
-            <li>JavaScript vanilla (sin frameworks pesados)</li>
-            <li>Estructuras de datos JSON / consumo de APIs</li>
-            <li>E-commerce local con checkout por WhatsApp</li>
-            <li>Despliegue en GitHub Pages</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card span-3 reveal">
-        <div class="stack-col">
-          <h4>Electrónica &amp; sistemas</h4>
-          <ul>
-            <li>Diagnóstico de hardware por descarte metódico</li>
-            <li>Instalaciones eléctricas domiciliarias (IP65, diferenciales)</li>
-            <li>Reparación de netbooks, audio y electrodomésticos</li>
-            <li>Automatización y control (sensores, actuadores)</li>
-            <li>Sistemas operativos livianos &amp; configuración de BIOS</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ CONTACTO ============ -->
   <section class="section wrap" id="contacto">
     <div class="contact-card reveal">
       <h2>¿Tenés un equipo roto o un proyecto web en mente?</h2>
       <p>Documento cada trabajo con el mismo estándar que ves en este portafolio: diagnóstico claro, evidencia real y una solución explicada paso a paso.</p>
       <div class="contact-links">
-        <a href="mailto:agustinn.cuellarr@gmail.com" class="btn btn-primary">✉️ Escribime</a>
-        <a href="https://github.com/codecuellar" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+        <a href="mailto:agustinn.cuellarr@gmail.com" class="btn btn-primary magnetic"><span class="btn-txt">✉️ Escribime</span></a>
+        <a href="https://github.com/codecuellar" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><span class="btn-txt">GitHub ↗</span></a>
       </div>
     </div>
   </section>
