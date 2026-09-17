@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Agustín Cuéllar — Ingeniería Electrónica &amp; Desarrollo Web</title>
-<meta name="description" content="Portafolio de Agustín Cuéllar: estudiante de Ingeniería Electrónica, especialista en diagnóstico y reparación de hardware, y desarrollador web full-stack ligero." />
+<title>Agustin Cuellar — Ingeniería Electrónica &amp; Desarrollo Web</title>
+<meta name="description" content="Portafolio de Agustin Cuellar: estudiante de Ingeniería Electrónica, especialista en diagnóstico y reparación de hardware, y desarrollador web full-stack ligero." />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2305070a'/%3E%3Ctext x='50' y='66' font-size='52' font-family='monospace' font-weight='700' text-anchor='middle' fill='%234fd8e8'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
 
@@ -27,13 +27,14 @@
   <nav class="nav">
     <a href="#top" class="logo">
       <span class="logo-mark">AC</span>
-      <span>Agustín Cuéllar <span class="logo-sub">/ portafolio</span></span>
+      <span>Agustin Cuellar <span class="logo-sub">/ portafolio</span></span>
     </a>
 
     <ul class="nav-pill" id="navPill">
       <span class="nav-pill-indicator" id="navIndicator" aria-hidden="true"></span>
       <li><a href="#top" data-section="top" class="active">Inicio</a></li>
       <li><a href="#proyectos" data-section="proyectos">Proyectos</a></li>
+      <li><a href="#bitacora" data-section="bitacora">Bitácora</a></li>
       <li><a href="#servicios" data-section="servicios">Servicios</a></li>
       <li><a href="#sobre-mi" data-section="sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto" data-section="contacto">Contacto</a></li>
@@ -45,6 +46,7 @@
 
   <ul class="nav-menu-panel" id="navMenuPanel">
     <a href="#proyectos">Proyectos</a>
+    <a href="#bitacora">Bitácora</a>
     <a href="#servicios">Servicios</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#contacto">Contacto</a>
@@ -80,12 +82,12 @@
 
         <div class="hero-stats">
           <div class="mini-stat reveal">
-            <span class="num" data-count="7">0</span>
+            <span class="num" data-count="9">0</span>
             <span class="label">proyectos documentados</span>
           </div>
           <div class="mini-stat reveal">
-            <span class="num" data-count="3">0</span>
-            <span class="label">áreas: web · reparación · sistemas</span>
+            <span class="num" data-count="4">0</span>
+            <span class="label">áreas: web · hardware · control · datos</span>
           </div>
           <div class="mini-stat reveal">
             <span class="num" data-count="100" data-suffix="%">0%</span>
@@ -127,12 +129,12 @@
 
         <div class="hero-visual-float float-top reveal">
           <div class="f-eyebrow"><span>AC · Portafolio</span><span>01/03</span></div>
-          <span class="f-num" data-count="7">0</span>
+          <span class="f-num" data-count="9">0</span>
           <div class="f-label">Proyectos con informe técnico completo</div>
         </div>
 
         <div class="hero-visual-float float-mid reveal">
-          <div class="f-num" data-count="3">0</div>
+          <div class="f-num" data-count="4">0</div>
           <div class="f-label">Áreas de trabajo activas</div>
           <div class="f-chip-row">
             <span class="f-chip">HW</span>
@@ -177,7 +179,7 @@
           <div class="quote-avatar">AC</div>
           <div>
             <blockquote>"Una buena reparación —o un buen sistema— se nota porque el usuario nunca se entera de que hubo un problema."</blockquote>
-            <cite>Agustín Cuéllar — filosofía de trabajo</cite>
+            <cite>Agustin Cuellar — filosofía de trabajo</cite>
           </div>
         </div>
       </div>
@@ -196,8 +198,45 @@
       <span class="marquee-item">Soldadura<span class="m-dot"></span></span>
       <span class="marquee-item">JSON<span class="m-dot"></span></span>
       <span class="marquee-item">GitHub Pages<span class="m-dot"></span></span>
+      <span class="marquee-item">EtherNet/IP<span class="m-dot"></span></span>
+      <span class="marquee-item">Studio 5000<span class="m-dot"></span></span>
+      <span class="marquee-item">Python<span class="m-dot"></span></span>
     </div>
   </div>
+
+  <!-- ============ BITÁCORA TÉCNICA ============ -->
+  <section class="section wrap field-notes" id="bitacora">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Aprendizaje aplicado</span>
+        <h2>Del cuaderno de campo al sistema real</h2>
+        <p>La ingeniería no termina en una pantalla: empieza entendiendo el proceso, la red, el equipo y la consecuencia de cada decisión.</p>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <article class="field-card field-card--accent reveal">
+        <div class="field-card-top"><span class="field-kicker">DÍA 01 · CCM TRAPICHE</span><span class="field-index">01</span></div>
+        <h3>Integración industrial con criterio de diagnóstico</h3>
+        <p>Aprendizaje práctico sobre <strong>ControlLogix, EtherNet/IP, Modbus TCP y archivos EDS</strong>: cómo hacer que un PLC Allen‑Bradley interprete y controle variadores Schneider ATV900.</p>
+        <div class="field-flow"><span>físico</span><i>→</i><span>enlace</span><i>→</i><span>IP</span><i>→</i><span>aplicación</span></div>
+        <div class="field-tags"><span>Studio 5000</span><span>CiA402</span><span>CMD / ETA</span><span>UDT</span></div>
+      </article>
+
+      <article class="field-card field-card--green reveal">
+        <div class="field-card-top"><span class="field-kicker">DÍA 02 · PUESTA EN MARCHA</span><span class="field-index">02</span></div>
+        <h3>Redes, disponibilidad y continuidad operativa</h3>
+        <p>De configurar IPs y validar conectividad con <strong>ping -t</strong> a pensar la arquitectura completa: SCADA, carga, punto único de falla y redundancia activo/en espera.</p>
+        <div class="field-flow"><span>medir</span><i>→</i><span>aislar</span><i>→</i><span>verificar</span><i>→</i><span>resistir fallos</span></div>
+        <div class="field-tags"><span>192.168.117.x</span><span>SCADA</span><span>FactoryTalk</span><span>Redundancia</span></div>
+      </article>
+    </div>
+
+    <div class="principle-line reveal">
+      <span class="principle-mark">∴</span>
+      <p><strong>Mi forma de trabajar:</strong> separar capas, medir antes de suponer y dejar una solución que otra persona pueda entender, mantener y verificar.</p>
+    </div>
+  </section>
 
   <!-- ============ PROYECTOS ============ -->
   <section class="section wrap" id="proyectos">
@@ -205,7 +244,7 @@
       <div>
         <span class="eyebrow">Trabajo realizado</span>
         <h2>Proyectos por categoría</h2>
-        <p>Cada tarjeta resume el síntoma, el diagnóstico técnico y la solución aplicada, con evidencia fotográfica real del proceso.</p>
+        <p>Cada tarjeta resume el problema, la arquitectura, la solución aplicada y el criterio técnico detrás de la decisión.</p>
       </div>
     </div>
 
@@ -326,7 +365,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <span>© <span id="year"></span> Agustín Cuéllar. Construido con HTML, CSS y JS vanilla.</span>
+    <span>© <span id="year"></span> Agustin Cuellar. Construido con HTML, CSS y JS vanilla.</span>
     <span><a href="https://github.com/codecuellar/engineering-portfolio-ac" target="_blank" rel="noopener">Código fuente en GitHub ↗</a></span>
   </div>
 </footer>
@@ -335,7 +374,7 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
   <button class="lightbox-nav prev" id="lbPrev" aria-label="Imagen anterior">‹</button>
   <div class="lightbox-inner">
-    <img id="lbImage" src="" alt="" />
+    <img id="lbImage" src="assets/img/netbook/menu-grub.jpg" alt="" />
     <p class="lightbox-cap" id="lbCaption"></p>
   </div>
   <button class="lightbox-nav next" id="lbNext" aria-label="Imagen siguiente">›</button>

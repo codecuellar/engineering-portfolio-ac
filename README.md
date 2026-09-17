@@ -1,6 +1,6 @@
-# Agustín Cuéllar — Portafolio
+# Agustin Cuellar — Portafolio
 
-Portafolio profesional de **Agustín Cuéllar**: estudiante avanzado de Ingeniería Electrónica,
+Portafolio profesional de **Agustin Cuellar**: estudiante avanzado de Ingeniería Electrónica,
 técnico en diagnóstico y reparación de hardware, y desarrollador web.
 
 Sitio estático (HTML5 + CSS3 + JavaScript vanilla, sin frameworks ni build step), pensado para

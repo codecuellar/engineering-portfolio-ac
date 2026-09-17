@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Portfolio — Agustín Cuéllar
+   Portfolio — Agustin Cuellar
    JS vanilla: render de proyectos, filtros, lightbox, y microinteracciones
    (nav con scroll-spy, cursor glow, tilt de tarjetas, botones magnéticos,
    contadores animados, marquee infinito, reveal on scroll).
@@ -43,7 +43,8 @@
     {
       id: "asus",
       category: "electronica",
-      span: "span-2",
+      span: "span-4",
+      featured: true,
       title: "Diagnóstico ASUS N56VB",
       subtitle: "Cuelgues de navegador por RAM insuficiente",
       status: "Diagnóstico completo · repuesto instalado",
@@ -66,7 +67,7 @@
     {
       id: "tanque",
       category: "ingenieria",
-      span: "span-4",
+      span: "span-2",
       title: "Automatización de Tanque de Agua — Fase 1",
       subtitle: "Corte automático de bomba por flotante eléctrico",
       status: "Fase 1 instalada y verificada",
@@ -87,7 +88,8 @@
     {
       id: "netbook",
       category: "electronica",
-      span: "span-2",
+      span: "span-4",
+      featured: true,
       title: "Rescate Netbook Plan Juana Manso",
       subtitle: "SF20-GM7 — desbloqueo y migración de sistema operativo",
       status: "Operativa · entregada",
@@ -111,7 +113,7 @@
       id: "joyas",
       category: "web",
       span: "span-3",
-      title: "Cecilia Joyas — E-commerce",
+      title: "De Troya Accesorios — E-commerce",
       subtitle: "Tienda online para microemprendimiento de joyería artesanal",
       status: "Plantilla lista para producción",
       desc:
@@ -124,8 +126,9 @@
       ],
       tags: ["E-commerce", "localStorage", "WhatsApp API", "Google Sheets"],
       thumbCols: 4,
+      visual: "ecommerce-home",
       images: [
-        { src: "assets/img/joyas/logo.png", alt: "Logo de Cecilia Joyas", cap: "Identidad de marca" },
+        { src: "assets/img/joyas/de-troya-home.png", alt: "Home del e-commerce De Troya Accesorios con hero, categorías y carrito", cap: "Home del e-commerce — De Troya Accesorios" },
         { src: "assets/img/joyas/anillo.jpg", alt: "Fotografía de producto: anillo", cap: "Catálogo — anillos" },
         { src: "assets/img/joyas/collar.jpg", alt: "Fotografía de producto: collar", cap: "Catálogo — collares" },
         { src: "assets/img/joyas/aritos.jpg", alt: "Fotografía de producto: aritos", cap: "Catálogo — aritos" },
@@ -163,6 +166,46 @@
       kv: [],
       tags: ["JavaScript vanilla", "Sin dependencias", "Offline-first"],
       visual: "code-tools",
+    },
+    {
+      id: "tags-app",
+      category: "ingenieria",
+      span: "span-4",
+      title: "Tags App — Estandarización de Instrumentación",
+      subtitle: "Aplicación de escritorio para normalizar tags industriales y preparar datos para control",
+      status: "En evolución · empaquetada",
+      desc:
+        "Aplicación Python/Tkinter para registrar, validar y exportar tags de instrumentación del Ingenio La Florida. " +
+        "Convierte nomenclatura técnica en información accionable: propone números libres, traduce tags a lenguaje humano " +
+        "y ayuda a completar la estructura de un lazo ISA-5.1.",
+      kv: [
+        { k: "Producto", v: "Flujo en 5 pasos, base SQLite persistente, selección múltiple y exportación Excel." },
+        { k: "Ingeniería", v: "Reglas ISA-5.1, visualización Sensor → Controlador → Actuador y compatibilidad Tag_Studio5000." },
+        { k: "Entrega", v: "Repositorio Git selectivo, documentación de mantenimiento y ejecutable Windows con PyInstaller." },
+      ],
+      tags: ["Python", "Tkinter", "SQLite", "ISA-5.1", "NetworkX", "Excel"],
+      thumbCols: 2,
+      images: [
+        { src: "assets/img/tags-app/logo-header.png", alt: "Identidad visual de Tags App", cap: "Tags App — herramienta de instrumentación" },
+        { src: "assets/img/tags-app/logo-balcanes.png", alt: "Marca del proyecto Los Balcanes", cap: "Proyecto desarrollado en Los Balcanes" },
+      ],
+    },
+    {
+      id: "atv900",
+      category: "ingenieria",
+      span: "span-2",
+      title: "Integración ATV900 / CCM Trapiche",
+      subtitle: "Investigación aplicada sobre redes industriales, variadores y SCADA",
+      status: "Bitácora técnica · en investigación",
+      desc:
+        "Documentación de campo sobre la integración de tres variadores Schneider ATV900 con un PLC Allen-Bradley ControlLogix: " +
+        "EtherNet/IP, EDS, CiA402, palabras CMD/ETA, asignación de IPs, pruebas de ping y arquitectura SCADA redundante.",
+      kv: [
+        { k: "Red", v: "192.168.117.x · VLAN de variadores · prueba físico → enlace → IP → aplicación." },
+        { k: "Control", v: "Secuencia hacia Operation Enabled y lectura de velocidad (SPD) y corriente (LCR)." },
+      ],
+      tags: ["ControlLogix", "EtherNet/IP", "ATV900", "SCADA", "Redundancia"],
+      visual: "industrial-flow",
     },
   ];
 
@@ -219,6 +262,21 @@
 
 <span class="c-com">// calculadora de área — múltiples unidades</span>
 <span class="c-kw">const</span> unidades = [<span class="c-str">"mm"</span>, <span class="c-str">"cm"</span>, <span class="c-str">"m"</span>, <span class="c-str">"in"</span>];</code></pre>`,
+    "ecommerce-home": `
+      <div class="ecommerce-visual">
+        <button class="thumb ecommerce-hero-thumb" type="button" data-project="joyas" data-index="0" aria-label="Ampliar imagen: Home del e-commerce — De Troya Accesorios">
+          <img src="assets/img/joyas/de-troya-home.png" alt="Home del e-commerce De Troya Accesorios con hero, categorías y carrito" />
+          <span class="thumb-cap">Home del e-commerce — De Troya Accesorios</span>
+        </button>
+      </div>`,
+    "industrial-flow": `
+      <div class="industrial-visual" role="img" aria-label="Flujo de integración industrial desde la red hasta el control">
+        <div class="industrial-node"><b>192.168.117.x</b><small>red VDF</small></div>
+        <span class="industrial-arrow">→</span>
+        <div class="industrial-node is-accent"><b>ATV900</b><small>CMD · ETA</small></div>
+        <span class="industrial-arrow">→</span>
+        <div class="industrial-node is-green"><b>SCADA</b><small>datos + respaldo</small></div>
+      </div>`,
   };
 
   /* ------------------------------------------------------------------
@@ -258,7 +316,7 @@
   function cardHtml(project) {
     const visual = project.visual ? SPECIAL_VISUALS[project.visual] || "" : thumbsHtml(project);
     return `
-    <article class="card ${project.span} reveal" data-category="${project.category}">
+    <article class="card ${project.span}${project.featured ? " featured" : ""} reveal" data-category="${project.category}">
       <div class="card-top">
         <span class="card-cat cat-${project.category}">${catLabels[project.category]}</span>
         <span class="card-status">${project.status}</span>
