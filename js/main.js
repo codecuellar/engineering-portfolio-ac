@@ -16,6 +16,50 @@
    * ------------------------------------------------------------------ */
   const PROJECTS = [
     {
+      id: "acer-5251",
+      category: "electronica",
+      span: "span-3",
+      title: "Acer Aspire 5251 — Batería y Cargador",
+      subtitle: "La notebook se apagaba al desconectarla",
+      status: "Resuelto",
+      desc:
+        "La notebook ingresó porque no funcionaba con batería. El diagnóstico encontró un cargador incompatible " +
+        "(12V 2A en lugar de 19V 3,42A), una batería agotada y un teclado interno que escribía solo.",
+      kv: [
+        { k: "Diagnóstico", v: "BatteryInfoView y AIDA64: batería con 91% de desgaste, 5 a 7 minutos de autonomía." },
+        { k: "Solución", v: "Cargador LiteOn 19V 65W, batería AS10D41 nueva y teclado interno deshabilitado (se usa uno USB)." },
+        { k: "Resultado", v: "Desgaste 0% y autonomía estimada por el sistema de 3 h 27 min." },
+      ],
+      tags: ["AIDA64", "BatteryInfoView", "Fuente de alimentación", "Windows 7"],
+      thumbCols: 2,
+      images: [
+        { src: "assets/img/acer/bateria-as10d31.jpg", alt: "Batería AS10D31 retirada de la notebook Acer", cap: "Antes — batería AS10D31 agotada" },
+        { src: "assets/img/acer/cargador-liteon.jpg", alt: "Cargador LiteOn de 19V 3,42A", cap: "Después — cargador LiteOn 19V 3,42A" },
+      ],
+    },
+    {
+      id: "compaq-aio",
+      category: "electronica",
+      span: "span-3",
+      title: "Compaq All-in-One — Recuperación y Upgrade",
+      subtitle: "Pantalla negra intermitente, RAM y BIOS Legacy",
+      status: "Operativa · línea en el panel",
+      desc:
+        "Equipo de 2011 con Intel Atom D425 que encendía sin dar video de forma intermitente. " +
+        "Se desarmó por completo para ampliar la memoria, se recuperó la configuración de BIOS y se actualizó el sistema.",
+      kv: [
+        { k: "Memoria", v: "De 2GB a 3GB. El módulo DDR3L de 1,35V no arrancó; funcionó uno DDR3 de 1,5V." },
+        { k: "BIOS", v: "Cambio de pila, Clear CMOS y corrección de fecha. Sin arranque desde USB 3.0." },
+        { k: "Estado", v: "Windows 8.1 instalado. Persiste una línea vertical, atribuida al panel o su cable LVDS." },
+      ],
+      tags: ["BIOS Legacy", "DDR3", "Clear CMOS", "Desarmado AIO"],
+      thumbCols: 2,
+      images: [
+        { src: "assets/img/compaq/ram-ddr3.jpg", alt: "Módulo de memoria Hynix de 2GB DDR3", cap: "Módulo DDR3 de 2GB" },
+        { src: "assets/img/compaq/windows-linea.jpg", alt: "Windows 8.1 en la pantalla, con una línea vertical", cap: "Windows 8.1 y la línea del panel" },
+      ],
+    },
+    {
       id: "fotocelda",
       category: "electronica",
       span: "span-4",
